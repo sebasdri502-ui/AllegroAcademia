@@ -1,0 +1,60 @@
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+.btn:focus, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/* --- NUESTROS ESTILOS PERSONALIZADOS DE ALLEGRO --- */
+
+.btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    transition: all 0.3s ease;
+}
+.btn-purple:hover {
+    background-color: #5a32a3;
+    color: white;
+    transform: translateY(-2px);
+}
+.text-purple {
+    color: #6f42c1;
+}
+.text-yellow {
+    color: #ffc107 !important;
+}
+.shadow-text {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Imagen de fondo nítida y corrección para F11 */
+body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                      url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+}
+
+/* Footer fijo que no tapa contenido */
+.fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1030;
+}

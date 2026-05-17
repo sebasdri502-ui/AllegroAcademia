@@ -1,0 +1,67 @@
+@model List<AllegroAcademia.Models.Matricula>
+@{
+    ViewData["Title"] = "Lista de Matrículas";
+}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+    <div>
+        <h2 class="fw-bold m-0 text-white shadow-text">Estudiantes Matriculados</h2>
+        <p class="text-white-50 m-0 fw-semibold">Registro general de la academia</p>
+    </div>
+    <a href="/Home/Registrar" class="btn btn-purple shadow">+ Nueva Matrícula</a>
+</div>
+
+<div class="card shadow border-0 p-3 mb-5" style="background: rgba(255,255,255,0.95);">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle m-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th>Instrumento</th>
+                    <th>Fecha de Matrícula</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null)
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@item.Id</td>
+                            <td class="fw-semibold">@item.Estudiante</td>
+                            <td><span class="badge bg-light text-dark border p-2">🎸 @item.Instrumento</span></td>
+                            <td class="text-muted">@item.FechaMatricula.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (item.Activo)
+                                {
+                                    <span class="badge bg-success text-white p-2">● Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger text-white p-2">○ Inactivo</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a href="/Home/AlternarEstado/@item.Id" class="btn btn-sm btn-outline-secondary me-1 fw-medium">🔄 Alternar</a>
+                                <a href="/Home/BorrarEstudiante/@item.Id" class="btn btn-sm btn-outline-danger fw-medium" onclick="return confirm('¿Seguro que deseas eliminar este estudiante?')">🗑️ Borrar</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mb-5">
+    <a href="/Home/Index" class="btn btn-light shadow-sm fw-bold text-purple">← Volver al Menú</a>
+</div>
+
+<footer class="footer text-muted bg-white border-top p-3 text-center fixed-bottom">
+    <div class="container">
+        @ViewBag.FooterTexto
+    </div>
+</footer>
